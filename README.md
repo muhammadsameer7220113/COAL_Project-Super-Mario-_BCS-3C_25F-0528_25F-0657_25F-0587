@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="visuals/hero.svg" width="100%" alt="Super Mario Engine banner with Mario running"/>
+<img src="hero.svg" width="100%" alt="Super Mario Engine banner with Mario running"/>
 
 ### A 16-bit side-scrolling platformer written from scratch in x86 Assembly
 
-[https://img.shields.io/badge/16--bit-x86%20Real%20Mode-E52521?style=for-the-badge]
-[https://img.shields.io/badge/Assembler-NASM-049CD8?style=for-the-badge]
-[https://img.shields.io/badge/Runs%20on-DOSBox%200.74--3-43B047?style=for-the-badge]
-[https://img.shields.io/badge/Video-VGA%20Mode%2013h-FBD000?style=for-the-badge]
-[https://img.shields.io/badge/FAST--NUCES-Chiniot--Faisalabad-1F3A5F?style=for-the-badge]
+<img src="https://img.shields.io/badge/16--bit-x86%20Real%20Mode-E52521?style=for-the-badge" alt="16-bit x86 Real Mode"/>
+<img src="https://img.shields.io/badge/Assembler-NASM-049CD8?style=for-the-badge" alt="Assembler NASM"/>
+<img src="https://img.shields.io/badge/Runs%20on-DOSBox%200.74--3-43B047?style=for-the-badge" alt="Runs on DOSBox 0.74-3"/>
+<img src="https://img.shields.io/badge/Video-VGA%20Mode%2013h-FBD000?style=for-the-badge" alt="Video VGA Mode 13h"/>
+<img src="https://img.shields.io/badge/FAST--NUCES-Chiniot--Faisalabad-1F3A5F?style=for-the-badge" alt="FAST-NUCES Chiniot-Faisalabad"/>
 
 **EL2003 · Computer Organization & Assembly Language · BCS-3C · Fall 2026**
 
@@ -80,16 +80,16 @@ The player crosses a **60-tile (960 px) scrolling level** with ground, two pits,
 
 ## 🌐 Live visuals
 
-The animations in this README play by themselves. They are SVG files in the `visuals/` folder, written as code with SMIL animation, so GitHub shows them moving without any image files or JavaScript.
+The animations in this README play by themselves. They are SVG files in the repository root, written as code with SMIL animation, so GitHub shows them moving without any image files or JavaScript.
 
 | File | What moves |
 |:--|:--|
-| `visuals/hero.svg` | Mario runs across the title banner |
-| `visuals/pipeline.svg` | A frame travels from the buffer to the screen, step by step |
-| `visuals/interrupts.svg` | Timer ticks with `pit_acc` carries, and keys filling `key_table` |
-| `visuals/fixedpoint.svg` | Mario moves 1.5 px per frame, with carry frames in yellow |
-| `visuals/statemachine.svg` | A full playthrough lights up each state in turn |
-| `visuals/level.svg` | World 1-1 scrolls under a one-way camera |
+| `hero.svg` | Mario runs across the title banner |
+| `pipeline.svg` | A frame travels from the buffer to the screen, step by step |
+| `interrupts.svg` | Timer ticks with `pit_acc` carries, and keys filling `key_table` |
+| `fixedpoint.svg` | Mario moves 1.5 px per frame, with carry frames in yellow |
+| `statemachine.svg` | A full playthrough lights up each state in turn |
+| `level.svg` | World 1-1 scrolls under a one-way camera |
 
 GitHub cannot run JavaScript inside a README. For the fully interactive version with a slider, clickable states and live key presses, open **`super-mario-engine.html`**.
 
@@ -107,7 +107,7 @@ GitHub cannot run JavaScript inside a README. For the fully interactive version 
 Every frame is drawn off-screen and copied to video memory only during vertical retrace, so nothing flickers.
 
 <div align="center">
-<img src="visuals/pipeline.svg" width="100%" alt="Animated frame pipeline"/>
+<img src="pipeline.svg" width="100%" alt="Animated frame pipeline"/>
 </div>
 
 
@@ -144,7 +144,7 @@ flowchart LR
 ### 2 · Interrupts and the 30 FPS loop
 
 <div align="center">
-<img src="visuals/interrupts.svg" width="100%" alt="Animated timer and keyboard interrupts"/>
+<img src="interrupts.svg" width="100%" alt="Animated timer and keyboard interrupts"/>
 </div>
 
 
@@ -155,10 +155,10 @@ sequenceDiagram
     participant K9 as KeyboardISR INT 09h
     participant PIT as PIT channel 0 at 30 Hz
     participant T8 as TimerISR INT 08h
-    participant LOOP as Main loop
+    participant MAIN as Main loop
     participant BIOS as Original BIOS INT 08h
 
-    Note over LOOP: Startup saves the old vectors,<br/>installs both ISRs, sets PIT = 39772
+    Note over MAIN: Startup saves the old vectors,<br/>installs both ISRs, sets PIT = 39772
     KB->>K9: scan code (make or break)
     K9->>K9: ignore 0xE0, update key_table
     K9-->>KB: EOI (OUT 20h, 20h)
@@ -170,11 +170,11 @@ sequenceDiagram
         T8-->>PIT: EOI
     end
     loop every frame
-        LOOP->>LOOP: WaitTick
-        LOOP->>LOOP: call state_table[game_state]
-        LOOP->>LOOP: Esc check
+        MAIN->>MAIN: WaitTick
+        MAIN->>MAIN: call state_table[game_state]
+        MAIN->>MAIN: Esc check
     end
-    Note over LOOP: Exit restores PIT rate, INT 08h, INT 09h,<br/>text mode, then INT 21h AH=4Ch
+    Note over MAIN: Exit restores PIT rate, INT 08h, INT 09h,<br/>text mode, then INT 21h AH=4Ch
 ```
 
 ### 3 · What happens in one `ST_PLAYING` frame
@@ -207,7 +207,7 @@ flowchart TD
 The main loop doubles `game_state` and calls `state_table[bx]`.
 
 <div align="center">
-<img src="visuals/statemachine.svg" width="100%" alt="Animated state machine"/>
+<img src="statemachine.svg" width="100%" alt="Animated state machine"/>
 </div>
 
 
@@ -252,7 +252,7 @@ stateDiagram-v2
 World 1-1 is a 60×12 grid of one-byte tile codes. The animation below scrolls the real map from `map_orig` with a one-way camera. The emoji grid underneath shows the whole level at once.
 
 <div align="center">
-<img src="visuals/level.svg" width="720" alt="Animated World 1-1 scroll"/>
+<img src="level.svg" width="720" alt="Animated World 1-1 scroll"/>
 </div>
 
 
@@ -320,7 +320,7 @@ The caller pushes arguments left to right. The callee builds a frame with `BP` a
 A signed 16-bit word holds whole pixels in the high byte `AH` and a fraction of 256 in the low byte `AL`.
 
 <div align="center">
-<img src="visuals/fixedpoint.svg" width="100%" alt="Animated 8.8 fixed point example"/>
+<img src="fixedpoint.svg" width="100%" alt="Animated 8.8 fixed point example"/>
 </div>
 
 
@@ -410,7 +410,7 @@ C:\> MARIO
 | 📄 `mario.asm` | Engine: ISRs, physics, collisions, state machine, level data |
 | 🎨 `art.asm` | VGA palette, 16×16 sprites, Super Mario halves, tiles, dash glyph |
 | 🌐 `super-mario-engine.html` | Fully interactive visual page, all drawn by code |
-| 🎬 `visuals/` | Six animated SVGs used in this README |
+| 🎬 `*.svg` | Six animated SVGs used in this README |
 | 💾 `MARIO.COM` | Build output of `nasm -f bin` |
 | 📘 `README.md` | This file |
 
@@ -503,4 +503,39 @@ C:\> MARIO
 | Member | What they mastered |
 |:--|:--|
 | **Abdur Rehman** | VGA Mode 13h linear addressing, DAC palette programming, stack-based parameters, string instructions (`REP STOSW`, `REP MOVSW`) |
-| **Sameer** | Hooking and restoring hardware interrupts (INT 09h, INT 08h), PIT
+| **Sameer** | Hooking and restoring hardware interrupts (INT 09h, INT 08h), PIT timing, 8.8 fixed-point motion and collision without floating point |
+| **Wajeeha** | 32-bit `ADD`/`ADC` arithmetic, indexed record traversal, jump-table state machines, clean resource restoration on exit |
+
+---
+
+## 👥 Team
+
+<div align="center">
+
+| | Member | Roll No. | Modules | Focus |
+|:-:|:--|:-:|:-:|:--|
+| 🧱 | **Abdur Rehman** | `25F-0528` | 1 – 5 | Skeleton, VGA Mode 13h, tile map, sprites, frame buffer |
+| ⚡ | **Sameer** | `25F-0657` | 6 – 10 | Camera, keyboard and timer ISRs, fixed-point physics, collisions |
+| 🎯 | **Wajeeha** | `25F-0587` | 11 – 15 | Enemies, blocks, score and HUD, state machine, clean exit |
+
+</div>
+
+---
+
+## 📚 References
+
+1. Netwide Assembler (NASM) documentation: [nasm.us](https://www.nasm.us/)
+2. Ralf Brown's Interrupt List (BIOS INT 10h, DOS INT 21h, hardware INT 08h and 09h)
+3. Intel 8086/8088 Family User's Manual: instruction set and addressing modes
+4. DOSBox v0.74-3 documentation: [dosbox.com](https://www.dosbox.com/)
+5. EL2003 course slides and lab manual, FAST-NUCES
+
+<div align="center">
+
+**Lab Instructor:** Nayab Ayesha · **FAST-NUCES Chiniot-Faisalabad Campus** · **BCS-3C**
+
+<sub>Original work in 16-bit x86 Assembly. No third-party game engines, C libraries or copied assembly sources were used.</sub>
+
+⭐ **If you like this project, give the repo a star!** ⭐
+
+</div>
